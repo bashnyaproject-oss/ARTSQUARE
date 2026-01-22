@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; overflow-x: hidden; }
+body { @apply bg-gray-50; }
+
+/* Global visual preferences: allow rounded corners for UI elements */
+.rounded-full { border-radius: 50% !important; }
+.rounded-xl { border-radius: 8px !important; }
+.rounded-2xl { border-radius: 12px !important; }
+.rounded-lg { border-radius: 6px !important; }
+
+/* Hide scrollbars */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Remove vertical scrollbar */
+html, body {
+  overflow-y: hidden;
+}
+
+/* Dark theme (very lightweight override) */
+.dark body { background: #0f0f10; color: #e5e7eb; }
+.dark .bg-white { background-color: #161718 !important; }
+.dark .text-gray-600 { color: #9ca3af !important; }
+.dark .text-gray-700 { color: #d1d5db !important; }
+.dark .border { border-color: #2a2c2f !important; }
+.dark input, .dark textarea { background: #111214; color: #e5e7eb; }
+.dark .hover\:bg-gray-50:hover { background: #202225 !important; }
+
+
+

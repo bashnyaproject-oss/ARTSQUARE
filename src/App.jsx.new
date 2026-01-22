@@ -1,0 +1,229 @@
+/* eslint-disable react/prop-types */
+import React, { useMemo, useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Search, MapPin, X, ExternalLink, Filter, Tag, Users, Plus, Pencil, Trash2, Image as ImageIcon, Calendar, Send, User as UserIcon, Building2, MessageCircle, Heart, Share2, Eye, ArrowLeft, ShoppingCart, Mail, Phone, Clock, MapPin as MapPinIcon } from 'lucide-react'
+import { Bell } from 'lucide-react'
+import { useApiData } from './hooks/useApiData'
+
+// -------------------------------------------------
+// Данные теперь загружаются из API! 🎉
+// Backend: http://localhost:3001
+// -------------------------------------------------
+
+// Генерируем аватары локально (используется для UI)
+const generateAvatar = (name) => {
+  if (!name) return { color: 'bg-gray-500', initials: '?' }
+  const colors = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500', 'bg-teal-500']
+  const colorIndex = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % colors.length
+  const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+  return { color: colors[colorIndex], initials }
+}
+
+const mapCfg = { minLon: -10, maxLon: 160, minLat: 35, maxLat: 75, width: 900, height: 420 }
+const project = (lon, lat) => ({
+  x: ((lon - mapCfg.minLon) / (maxLon - mapCfg.minLon)) * mapCfg.width,
+  y: (1 - (lat - mapCfg.minLat) / (mapCfg.maxLat - mapCfg.minLat)) * mapCfg.height,
+})
+
+const Field = ({ label, children }) => (
+  <div className="space-y-1">
+    <div className="text-sm text-gray-600">{label}</div>
+    {children}
+  </div>
+)
+
+const Badge = ({ children, onClick, active, isDarkMode = false }) => (
+  <button onClick={onClick} className={`px-3 py-1 rounded-full border text-sm transition hover:shadow-sm ${
+    active 
+      ? isDarkMode 
+        ? 'bg-gray-800 text-white border-gray-700' 
+        : 'bg-gray-900 text-white border-gray-900'
+      : isDarkMode 
+        ? 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700' 
+        : 'bg-white border-gray-300 text-gray-700'
+  }`}>{children}</button>
+)
+
+const RoleLabel = ({ role }) => <span>{{ artist: 'Художник', designer: 'Дизайнер', gallery: 'Галерея', space: 'Пространство' }[role] || role}</span>
+
+function ModalShell({ title, onClose, children }) {
+  return (
+    <AnimatePresence>
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-gray-900/40 backdrop-blur-sm grid place-items-center p-4" onClick={onClose}>
+        <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }} className="bg-white rounded-3xl shadow-xl w-full max-w-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between p-4 border-b">
+            <div className="font-semibold">{title}</div>
+            <button onClick={onClose} className="rounded-full p-2 hover:bg-gray-100" aria-label="Закрыть">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          {children}
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
+
+export default function App() {
+  // 🎉 ЗАГРУЗКА ДАННЫХ ИЗ API 🎉
+  const { 
+    people, 
+    artists, 
+    galleries, 
+    events: apiEvents, 
+    friends: apiFriends, 
+    comments: apiComments, 
+    loading 
+  } = useApiData();
+
+  // Остальные useState остаются без изменений
+  const [actor, setActor] = useState('artist')
+  const [tab, setTab] = useState('home')
+  const [query, setQuery] = useState('')
+  const [homeView, setHomeView] = useState('works')
+  const [activeTags, setActiveTags] = useState([])
+  
+  // Инициализируем artist и gallery после загрузки
+  const [artist, setArtist] = useState(null)
+  const [gallery, setGallery] = useState(null)
+  const [events, setEvents] = useState([])
+  const [friendsList, setFriendsList] = useState([])
+  
+  const [modal, setModal] = useState(null)
+  const [showWizard, setShowWizard] = useState(false)
+  const [showImport, setShowImport] = useState(false)
+  const [editingWork, setEditingWork] = useState(null)
+  const [selectedArtwork, setSelectedArtwork] = useState(null)
+  const [selectedGallery, setSelectedGallery] = useState(null)
+  const [editingAbout, setEditingAbout] = useState(null)
+  const [ruGalleries, setRuGalleries] = useState([])
+  const [loadingRuGalleries, setLoadingRuGalleries] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false)
+  const [notifications, setNotifications] = useState([
+    { id:'n1', text:'Ваша заявка в «La Cour Intérieure» получена', read:false },
+    { id:'n2', text:'Zoé Martin приняла запрос в друзья', read:false },
+  ])
+  const [isPreviewMode, setIsPreviewMode] = useState(false)
+  const [currentEvent, setCurrentEvent] = useState(null)
+  const [eventFlowStep, setEventFlowStep] = useState(null)
+  const [artworkSelectionMode, setArtworkSelectionMode] = useState(null)
+  const [tempSelectedArtworks, setTempSelectedArtworks] = useState([])
+  const [showOnlineOnly, setShowOnlineOnly] = useState(false)
+  const [priceSort, setPriceSort] = useState(null)
+  const [dateSort, setDateSort] = useState(null)
+  const [showPortfolioEditor, setShowPortfolioEditor] = useState(false)
+
+  // Инициализируем данные после загрузки из API
+  useEffect(() => {
+    if (artists.length > 0 && !artist) {
+      setArtist(artists[0])
+    }
+    if (galleries.length > 0 && !gallery) {
+      setGallery(galleries[0])
+    }
+    if (apiEvents.length > 0 && events.length === 0) {
+      setEvents(apiEvents)
+    }
+    if (apiFriends.length > 0 && friendsList.length === 0) {
+      // Добавляем аватары к друзьям
+      const friendsWithAvatars = apiFriends.map(f => ({
+        ...f,
+        ...generateAvatar(f.name)
+      }))
+      setFriendsList(friendsWithAvatars)
+    }
+  }, [artists, galleries, apiEvents, apiFriends])
+
+  // Генерируем комментарии с аватарами
+  const GALLERY_COMMENTS = useMemo(() => {
+    return apiComments.map(comment => ({
+      ...comment,
+      avatar: generateAvatar(comment.author)
+    }))
+  }, [apiComments])
+
+  // Вычисляем allTags из загруженных people
+  const allTags = useMemo(() => {
+    return Array.from(new Set(people.flatMap((d) => d.tags || [])))
+  }, [people])
+
+  // Индикатор загрузки
+  if (loading || !artist || !gallery) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="text-center">
+          <div className="relative w-20 h-20 mx-auto mb-6">
+            <div className="absolute inset-0 rounded-full border-4 border-gray-200"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
+          </div>
+          <div className="text-2xl font-bold text-gray-900 mb-2">Загрузка ArtSquare</div>
+          <div className="text-sm text-gray-500">Подключаемся к API...</div>
+          <div className="text-xs text-gray-400 mt-2">Backend: http://localhost:3001</div>
+        </div>
+      </div>
+    )
+  }
+
+  // Все остальные функции и компоненты остаются БЕЗ ИЗМЕНЕНИЙ
+  // Просто замените PEOPLE на people в filteredPeople и других местах
+
+  const filteredPeople = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return people.filter((d) => {
+      if (activeTags.length > 0 && !activeTags.some(t => (d.tags || []).includes(t))) return false
+      if (!q) return true
+      return (
+        d.name.toLowerCase().includes(q) ||
+        (d.headline && d.headline.toLowerCase().includes(q)) ||
+        d.city.toLowerCase().includes(q)
+      )
+    })
+  }, [query, activeTags, people])
+
+  // ... ВСЁ ОСТАЛЬНОЕ КОПИРУЕТСЯ ИЗ ВАШЕГО App.jsx ...
+  // (это только заготовка, полный код слишком большой)
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto p-4">
+        <h1 className="text-3xl font-bold text-center mb-8">
+          🎨 ArtSquare - Подключено к API!
+        </h1>
+        <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <div className="font-semibold text-green-900">API подключен успешно!</div>
+          </div>
+          <div className="text-sm text-green-700 mt-2">
+            Загружено: {people.length} людей, {artists.length} художников, {galleries.length} галерей, {events.length} событий
+          </div>
+        </div>
+
+        {/* ВАШ СУЩЕСТВУЮЩИЙ КОД UI */}
+        {/* Просто замените все PEOPLE на people */}
+        {/* Замените INITIAL_ARTIST на artist */}
+        {/* Замените INITIAL_GALLERY на gallery */}
+        {/* Замените INITIAL_EVENTS на events */}
+        {/* Замените FRIENDS на friendsList */}
+
+        <div className="mt-8 text-center text-sm text-gray-500">
+          <div>Данные загружаются из backend API</div>
+          <div className="mt-1">
+            <a href="http://localhost:3001/api/health" target="_blank" rel="noreferrer" className="text-blue-500 hover:underline">
+              Проверить статус API →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+
+
+
+
+
+

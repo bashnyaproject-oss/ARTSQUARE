@@ -1,0 +1,225 @@
+═══════════════════════════════════════════════════════════
+  🔧 CURL ПРИМЕРЫ ДЛЯ ТЕСТИРОВАНИЯ API
+═══════════════════════════════════════════════════════════
+
+ВАЖНО: Сначала запустите backend сервер!
+cd backend && npm start
+
+═══════════════════════════════════════════════════════════
+📊 HEALTH CHECK (проверка работы сервера)
+═══════════════════════════════════════════════════════════
+
+curl http://localhost:3001/api/health
+
+Ожидаемый ответ:
+{
+  "status": "OK",
+  "timestamp": "2025-10-11T...",
+  "database": {
+    "people": 4,
+    "artists": 1,
+    "galleries": 1,
+    "events": 2,
+    "comments": 1,
+    "friends": 3
+  }
+}
+
+═══════════════════════════════════════════════════════════
+👥 PEOPLE (Люди/Организации)
+═══════════════════════════════════════════════════════════
+
+# Получить всех людей
+curl http://localhost:3001/api/people
+
+# Фильтр по роли (artist, gallery, space, designer)
+curl "http://localhost:3001/api/people?role=artist"
+
+# Фильтр по городу
+curl "http://localhost:3001/api/people?city=Москва"
+
+# Поиск по тексту
+curl "http://localhost:3001/api/people?search=живопись"
+
+# Комбинация фильтров
+curl "http://localhost:3001/api/people?role=artist&city=Москва"
+
+# Получить одного человека по ID
+curl http://localhost:3001/api/people/a1
+
+# Создать нового человека
+curl -X POST http://localhost:3001/api/people ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Test Artist\",\"role\":\"artist\",\"city\":\"Москва\",\"country\":\"Россия\",\"headline\":\"Тестовый художник\",\"tags\":[\"тест\"],\"lat\":55.7558,\"lon\":37.6173}"
+
+# Обновить человека
+curl -X PUT http://localhost:3001/api/people/a1 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"headline\":\"Обновленное описание\"}"
+
+# Удалить человека
+curl -X DELETE http://localhost:3001/api/people/test-id
+
+═══════════════════════════════════════════════════════════
+🎨 ARTISTS (Художники)
+═══════════════════════════════════════════════════════════
+
+# Получить всех художников
+curl http://localhost:3001/api/artists
+
+# Получить одного художника
+curl http://localhost:3001/api/artists/artist-1
+
+# Создать нового художника
+curl -X POST http://localhost:3001/api/artists ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Ivan Petrov\",\"city\":\"Москва\",\"tagline\":\"Современная живопись\",\"socials\":{\"instagram\":\"https://instagram.com/ivan\"},\"portfolio\":[]}"
+
+# Обновить художника
+curl -X PUT http://localhost:3001/api/artists/artist-1 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"tagline\":\"Новое описание художника\"}"
+
+═══════════════════════════════════════════════════════════
+🏛️ GALLERIES (Галереи)
+═══════════════════════════════════════════════════════════
+
+# Получить все галереи
+curl http://localhost:3001/api/galleries
+
+# Получить одну галерею
+curl http://localhost:3001/api/galleries/gallery-1
+
+# Создать новую галерею
+curl -X POST http://localhost:3001/api/galleries ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"New Gallery\",\"city\":\"Санкт-Петербург\",\"tagline\":\"Современное искусство\",\"socials\":{\"website\":\"https://example.com\"},\"portfolio\":[]}"
+
+═══════════════════════════════════════════════════════════
+📅 EVENTS (События)
+═══════════════════════════════════════════════════════════
+
+# Получить все события
+curl http://localhost:3001/api/events
+
+# Получить одно событие
+curl http://localhost:3001/api/events/e1
+
+# Создать новое событие
+curl -X POST http://localhost:3001/api/events ^
+  -H "Content-Type: application/json" ^
+  -d "{\"title\":\"Open Call: Новая выставка\",\"host\":\"Test Gallery\",\"deadline\":\"2025-12-31\",\"location\":\"Москва\",\"brief\":\"Принимаем работы молодых художников\"}"
+
+# Обновить событие
+curl -X PUT http://localhost:3001/api/events/e1 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"title\":\"UPDATED: Open Call\"}"
+
+# Удалить событие
+curl -X DELETE http://localhost:3001/api/events/e1
+
+═══════════════════════════════════════════════════════════
+💬 COMMENTS (Комментарии)
+═══════════════════════════════════════════════════════════
+
+# Получить все комментарии
+curl http://localhost:3001/api/comments
+
+# Получить комментарии для конкретной цели
+curl "http://localhost:3001/api/comments?targetType=gallery&targetId=gallery-1"
+
+# Создать комментарий
+curl -X POST http://localhost:3001/api/comments ^
+  -H "Content-Type: application/json" ^
+  -d "{\"author\":\"Иван Иванов\",\"role\":\"Посетитель\",\"text\":\"Отличная галерея!\",\"targetType\":\"gallery\",\"targetId\":\"gallery-1\"}"
+
+# Лайкнуть комментарий
+curl -X POST http://localhost:3001/api/comments/c1/like
+
+═══════════════════════════════════════════════════════════
+👫 FRIENDS (Друзья)
+═══════════════════════════════════════════════════════════
+
+# Получить всех друзей
+curl http://localhost:3001/api/friends
+
+# Добавить друга
+curl -X POST http://localhost:3001/api/friends ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"New Friend\",\"role\":\"Художник\",\"city\":\"Москва\"}"
+
+# Удалить друга
+curl -X DELETE http://localhost:3001/api/friends/f1
+
+═══════════════════════════════════════════════════════════
+🖼️ WORKS (Работы/Портфолио)
+═══════════════════════════════════════════════════════════
+
+# Получить работы художника
+curl "http://localhost:3001/api/works?artistId=artist-1"
+
+# Добавить работу
+curl -X POST http://localhost:3001/api/works ^
+  -H "Content-Type: application/json" ^
+  -d "{\"artistId\":\"artist-1\",\"title\":\"Новая работа\",\"src\":\"https://example.com/image.jpg\",\"desc\":\"Описание работы\",\"price\":\"$500\",\"lat\":55.7558,\"lon\":37.6173}"
+
+═══════════════════════════════════════════════════════════
+🔥 QUICK TEST SCRIPT (Быстрая проверка всех endpoints)
+═══════════════════════════════════════════════════════════
+
+Создайте файл test-api.bat и запустите:
+
+@echo off
+echo Testing API Endpoints...
+echo.
+
+echo 1. Health Check:
+curl http://localhost:3001/api/health
+echo.
+echo.
+
+echo 2. Get Artists:
+curl http://localhost:3001/api/artists
+echo.
+echo.
+
+echo 3. Get Events:
+curl http://localhost:3001/api/events
+echo.
+echo.
+
+echo 4. Get People:
+curl http://localhost:3001/api/people
+echo.
+echo.
+
+echo All tests completed!
+pause
+
+═══════════════════════════════════════════════════════════
+💡 СОВЕТЫ
+═══════════════════════════════════════════════════════════
+
+1. Если curl не установлен, скачайте: https://curl.se/windows/
+   Или используйте PowerShell: Invoke-WebRequest
+
+2. Для красивого форматирования JSON добавьте | jq:
+   curl http://localhost:3001/api/artists | jq
+
+3. Для сохранения ответа в файл:
+   curl http://localhost:3001/api/artists > artists.json
+
+4. Добавьте -v для подробного вывода:
+   curl -v http://localhost:3001/api/health
+
+5. Используйте Postman или Insomnia для GUI тестирования
+
+═══════════════════════════════════════════════════════════
+
+
+
+
+
+
+
+

@@ -1,0 +1,163 @@
+{
+  "people": [
+    {
+      "id": "a1",
+      "name": "Anna Petrova",
+      "role": "artist",
+      "city": "Москва",
+      "country": "Россия",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "headline": "Живопись и современная графика",
+      "tags": ["живопись", "графика", "современное искусство"],
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/220px-Golde33443.jpg",
+      "works": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+      ],
+      "links": {
+        "behance": "https://www.behance.net/",
+        "instagram": "https://www.instagram.com/",
+        "website": "https://example.com"
+      }
+    },
+    {
+      "id": "g1",
+      "name": "Galerie Nevsky",
+      "role": "gallery",
+      "city": "Санкт‑Петербург",
+      "country": "Россия",
+      "lat": 59.9343,
+      "lon": 30.3351,
+      "headline": "Кураторские выставки молодых авторов",
+      "tags": ["галерея", "курация", "выставки"],
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-and-orange.jpg/220px-Banana-and-orange.jpg",
+      "works": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/800px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+      ],
+      "links": {
+        "instagram": "https://www.instagram.com/",
+        "website": "https://example.com"
+      }
+    },
+    {
+      "id": "s1",
+      "name": "Cube Art Space",
+      "role": "space",
+      "city": "Казань",
+      "country": "Россия",
+      "lat": 55.7963,
+      "lon": 49.1088,
+      "headline": "Независимое пространство и резиденции",
+      "tags": ["пространство", "резиденция", "ивенты"],
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Monet_-_Impression%2C_Sunrise.jpg/220px-Monet_-_Impression%2C_Sunrise.jpg",
+      "works": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg"
+      ],
+      "links": {
+        "website": "https://example.com",
+        "telegram": "https://t.me/"
+      }
+    },
+    {
+      "id": "d1",
+      "name": "Kirill Volk",
+      "role": "designer",
+      "city": "Берлин",
+      "country": "Германия",
+      "lat": 52.52,
+      "lon": 13.405,
+      "headline": "Брендинг и постерный дизайн",
+      "tags": ["дизайн", "типографика", "постер"],
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/220px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+      "works": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/800px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/1280px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg"
+      ],
+      "links": {
+        "dribbble": "https://dribbble.com/",
+        "website": "https://example.com"
+      }
+    }
+  ],
+  "artists": [
+    {
+      "id": "artist-1",
+      "name": "Anna Petrova",
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/220px-Golde33443.jpg",
+      "city": "Москва",
+      "tagline": "Живопись, графика, эксперимент",
+      "socials": {
+        "instagram": "https://www.instagram.com/",
+        "behance": "https://www.behance.net/",
+        "website": "https://example.com"
+      },
+      "portfolio": [
+        {"id": "w1", "title": "Серия: Тишина", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg", "desc": "Акрил по холсту, 2023", "price": "$600", "lat": 55.7558, "lon": 37.6173},
+        {"id": "w2", "title": "Город-слой", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", "desc": "Микс-медиа, 2024", "price": "$480", "lat": 55.7649, "lon": 37.6204},
+        {"id": "w3", "title": "Абстракция #1", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Vassily_Kandinsky%2C_1913_-_Composition_7.jpg/1280px-Vassily_Kandinsky%2C_1913_-_Composition_7.jpg", "desc": "Масло, холст", "price": "$720", "lat": 55.7458, "lon": 37.6073},
+        {"id": "w4", "title": "Портрет в синем", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/800px-Meisje_met_de_parel.jpg", "desc": "Акрил, 2024", "price": "$550", "lat": 55.7358, "lon": 37.5973},
+        {"id": "w5", "title": "Городской пейзаж", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg/1280px-Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg", "desc": "Акварель", "price": "$390", "lat": 55.7658, "lon": 37.6373},
+        {"id": "w6", "title": "Натюрморт", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-and-orange.jpg/1280px-Banana-and-orange.jpg", "desc": "Масло, 2023", "price": "$820", "lat": 55.7258, "lon": 37.5873},
+        {"id": "w7", "title": "Минимализм", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/800px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg", "desc": "Микс-медиа", "price": "$670", "lat": 55.7758, "lon": 37.6473},
+        {"id": "w8", "title": "Композиция в красном", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/The_Scream.jpg/800px-The_Scream.jpg", "desc": "Акрил, 2024", "price": "$490", "lat": 55.7158, "lon": 37.5773},
+        {"id": "w9", "title": "Геометрия", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/800px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg", "desc": "Холст, масло", "price": "$580", "lat": 55.7858, "lon": 37.6573},
+        {"id": "w10", "title": "Свет и тень", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/800px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg", "desc": "Графика, 2023", "price": "$430", "lat": 55.7058, "lon": 37.5673},
+        {"id": "w11", "title": "Урбанистика", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg", "desc": "Акрил", "price": "$640", "lat": 55.7958, "lon": 37.6673},
+        {"id": "w12", "title": "Морской бриз", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg/1280px-Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg", "desc": "Акварель, 2024", "price": "$510", "lat": 55.6958, "lon": 37.5573}
+      ]
+    }
+  ],
+  "galleries": [
+    {
+      "id": "gallery-1",
+      "name": "Galerie Nevsky",
+      "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-and-orange.jpg/220px-Banana-and-orange.jpg",
+      "city": "Санкт‑Петербург",
+      "tagline": "Кураторские выставки молодых авторов",
+      "socials": {
+        "website": "https://example.com",
+        "instagram": "https://www.instagram.com/",
+        "email": "hello@nevsky.gallery"
+      },
+      "portfolio": [
+        {"id": "ex1", "title": "Новая графика", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg", "desc": "Групповая выставка, 2024", "price": "$1,200", "lat": 59.9343, "lon": 30.3351},
+        {"id": "ex2", "title": "Свет и форма", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/800px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg", "desc": "Соло, 2025", "price": "$950", "lat": 59.9443, "lon": 30.3451}
+      ]
+    }
+  ],
+  "events": [
+    {"id": "e1", "title": "Open Call: Новая графика", "host": "Galerie Nevsky", "deadline": "2025-11-30", "location": "Санкт‑Петербург", "brief": "Принимаем портфолио молодых авторов. 3–5 работ, PDF или ссылка."},
+    {"id": "e2", "title": "Резиденция: Зимний свет", "host": "Cube Art Space", "deadline": "2026-01-15", "location": "Казань", "brief": "4 недели резиденции, покрытие материалов. Нужен проект и резюме."}
+  ],
+  "comments": [
+    {"id": "c1", "author": "Анна Кураторова", "role": "Куратор", "text": "Отличная выставка современного искусства!", "time": "2 часа назад", "likes": 12, "targetType": "gallery", "targetId": "gallery-1"},
+    {"id": "c2", "author": "Михаил Коллекционер", "role": "Коллекционер", "text": "Качество работ на высшем уровне.", "time": "5 часов назад", "likes": 8, "targetType": "gallery", "targetId": "gallery-1"},
+    {"id": "c3", "author": "Елена Художница", "role": "Художник", "text": "Прекрасное пространство для экспозиции.", "time": "1 день назад", "likes": 15, "targetType": "gallery", "targetId": "gallery-1"}
+  ],
+  "friends": [
+    {"id": "f1", "name": "Galerie Nevsky", "role": "Галерея", "city": "СПб", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/220px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"},
+    {"id": "f2", "name": "Cube Art Space", "role": "Пространство", "city": "Казань", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Monet_-_Impression%2C_Sunrise.jpg/220px-Monet_-_Impression%2C_Sunrise.jpg"},
+    {"id": "f3", "name": "Kirill Volk", "role": "Дизайнер", "city": "Берлин", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/220px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"},
+    {"id": "f4", "name": "Maria Petrova", "role": "Художник", "city": "Москва", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/220px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"},
+    {"id": "f5", "name": "Alex Chen", "role": "Куратор", "city": "Токио", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/220px-Tsunami_by_hokusai_19th_century.jpg"},
+    {"id": "f6", "name": "Sofia Art", "role": "Галерея", "city": "Лондон", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Pskov_Kremlin.jpg/220px-Pskov_Kremlin.jpg"},
+    {"id": "f7", "name": "David Kim", "role": "Фотограф", "city": "Сеул", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/220px-Meisje_met_de_parel.jpg"},
+    {"id": "f8", "name": "Elena Volkov", "role": "Скульптор", "city": "Прага", "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/The_Scream.jpg/220px-The_Scream.jpg"}
+  ],
+  "instagramPosts": [
+    {"id": "ig1", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/400px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", "title": "Студия", "time": "2 часа назад"},
+    {"id": "ig2", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/400px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg", "title": "Процесс", "time": "5 часов назад"},
+    {"id": "ig3", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/400px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg", "title": "Выставка", "time": "1 день назад"},
+    {"id": "ig4", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Monet_-_Impression%2C_Sunrise.jpg/400px-Monet_-_Impression%2C_Sunrise.jpg", "title": "Музей", "time": "2 дня назад"},
+    {"id": "ig5", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/400px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg", "title": "Мастерская", "time": "3 дня назад"},
+    {"id": "ig6", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/The_Scream.jpg/400px-The_Scream.jpg", "title": "Интервью", "time": "4 дня назад"}
+  ],
+  "stories": [
+    {"id": "s1", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/200px-Meisje_met_de_parel.jpg", "title": "Студия", "time": "2ч"},
+    {"id": "s2", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg", "title": "Процесс", "time": "5ч"},
+    {"id": "s3", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/200px-Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg", "title": "Выставка", "time": "1д"},
+    {"id": "s4", "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/200px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg", "title": "Музей", "time": "2д"}
+  ]
+}

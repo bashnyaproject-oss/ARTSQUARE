@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; }
+        .loading { border-left: 4px solid #ff9800; }
+        button { background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1976D2; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Backend API Test</h1>
+    <p>Проверяем доступность backend сервера...</p>
+    
+    <div id="results"></div>
+    
+    <button onclick="testAll()">🔄 Повторить тест</button>
+    
+    <script>
+        async function testEndpoint(name, url) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'test loading';
+            resultDiv.innerHTML = `<strong>${name}</strong>: ⏳ Проверяем...`;
+            document.getElementById('results').appendChild(resultDiv);
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const data = await response.json();
+                
+                resultDiv.className = 'test success';
+                resultDiv.innerHTML = `<strong>${name}</strong>: ✅ OK! Данных: ${data.length || Object.keys(data).length}`;
+                return true;
+            } catch (error) {
+                resultDiv.className = 'test error';
+                resultDiv.innerHTML = `<strong>${name}</strong>: ❌ Ошибка: ${error.message}`;
+                return false;
+            }
+        }
+        
+        async function testAll() {
+            document.getElementById('results').innerHTML = '';
+            
+            // Тестируем основные endpoints
+            await testEndpoint('Backend Health', 'http://localhost:3001/health');
+            await testEndpoint('People API', 'http://localhost:3001/api/people');
+            await testEndpoint('Artists API', 'http://localhost:3001/api/artists');
+            await testEndpoint('Galleries API', 'http://localhost:3001/api/galleries');
+            await testEndpoint('Events API', 'http://localhost:3001/api/events');
+            await testEndpoint('Friends API', 'http://localhost:3001/api/friends');
+            await testEndpoint('Comments API', 'http://localhost:3001/api/comments');
+        }
+        
+        // Автоматический тест при загрузке
+        testAll();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

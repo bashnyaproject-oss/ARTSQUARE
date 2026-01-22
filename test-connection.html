@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест подключения к API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; }
+        .loading { border-left: 4px solid #ff9800; }
+        pre {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Тест подключения к ArtSquare API</h1>
+    
+    <div class="test-box loading" id="backend-test">
+        <h3>🎨 Backend (порт 3001)</h3>
+        <p>Проверяем подключение к backend серверу...</p>
+        <button onclick="testBackend()">Проверить Backend</button>
+        <div id="backend-result"></div>
+    </div>
+
+    <div class="test-box loading" id="api-test">
+        <h3>📡 API Endpoints</h3>
+        <p>Проверяем API endpoints...</p>
+        <button onclick="testAPI()">Проверить API</button>
+        <div id="api-result"></div>
+    </div>
+
+    <div class="test-box loading" id="frontend-test">
+        <h3>⚛️ Frontend (порт 5173)</h3>
+        <p>Проверяем React приложение...</p>
+        <button onclick="testFrontend()">Проверить Frontend</button>
+        <div id="frontend-result"></div>
+    </div>
+
+    <script>
+        async function testBackend() {
+            const resultDiv = document.getElementById('backend-result');
+            const testBox = document.getElementById('backend-test');
+            
+            try {
+                resultDiv.innerHTML = '⏳ Подключение к http://localhost:3001...';
+                
+                const response = await fetch('http://localhost:3001/api/health');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <strong>✅ Backend работает!</strong>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                    testBox.className = 'test-box success';
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Backend недоступен!</strong>
+                        <p>Ошибка: ${error.message}</p>
+                        <p>Убедитесь что backend запущен на порту 3001</p>
+                    </div>
+                `;
+                testBox.className = 'test-box error';
+            }
+        }
+
+        async function testAPI() {
+            const resultDiv = document.getElementById('api-result');
+            const testBox = document.getElementById('api-test');
+            
+            try {
+                resultDiv.innerHTML = '⏳ Тестируем API endpoints...';
+                
+                const endpoints = [
+                    { name: 'People', url: 'http://localhost:3001/api/people' },
+                    { name: 'Artists', url: 'http://localhost:3001/api/artists' },
+                    { name: 'Galleries', url: 'http://localhost:3001/api/galleries' },
+                    { name: 'Events', url: 'http://localhost:3001/api/events' }
+                ];
+
+                let results = [];
+                let allSuccess = true;
+
+                for (const endpoint of endpoints) {
+                    try {
+                        const response = await fetch(endpoint.url);
+                        if (response.ok) {
+                            const data = await response.json();
+                            results.push(`✅ ${endpoint.name}: ${Array.isArray(data) ? data.length : 1} записей`);
+                        } else {
+                            results.push(`❌ ${endpoint.name}: HTTP ${response.status}`);
+                            allSuccess = false;
+                        }
+                    } catch (error) {
+                        results.push(`❌ ${endpoint.name}: ${error.message}`);
+                        allSuccess = false;
+                    }
+                }
+
+                resultDiv.innerHTML = `
+                    <div class="${allSuccess ? 'success' : 'error'}">
+                        <strong>${allSuccess ? '✅ API работает!' : '❌ Проблемы с API'}</strong>
+                        <ul>${results.map(r => `<li>${r}</li>`).join('')}</ul>
+                    </div>
+                `;
+                
+                testBox.className = `test-box ${allSuccess ? 'success' : 'error'}`;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Ошибка тестирования API</strong>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                testBox.className = 'test-box error';
+            }
+        }
+
+        async function testFrontend() {
+            const resultDiv = document.getElementById('frontend-result');
+            const testBox = document.getElementById('frontend-test');
+            
+            try {
+                resultDiv.innerHTML = '⏳ Проверяем React приложение...';
+                
+                // Проверяем доступность frontend
+                const response = await fetch('http://localhost:5173/');
+                
+                if (response.ok) {
+                    const html = await response.text();
+                    
+                    if (html.includes('root')) {
+                        resultDiv.innerHTML = `
+                            <div class="success">
+                                <strong>✅ Frontend доступен!</strong>
+                                <p>React приложение загружено на http://localhost:5173</p>
+                                <p>Если страница пустая, проверьте консоль браузера (F12)</p>
+                            </div>
+                        `;
+                        testBox.className = 'test-box success';
+                    } else {
+                        resultDiv.innerHTML = `
+                            <div class="error">
+                                <strong>❌ React приложение не найдено</strong>
+                                <p>HTML не содержит элемент #root</p>
+                            </div>
+                        `;
+                        testBox.className = 'test-box error';
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Frontend недоступен!</strong>
+                        <p>Ошибка: ${error.message}</p>
+                        <p>Убедитесь что frontend запущен на порту 5173</p>
+                    </div>
+                `;
+                testBox.className = 'test-box error';
+            }
+        }
+
+        // Автоматический запуск тестов при загрузке страницы
+        window.onload = function() {
+            setTimeout(testBackend, 1000);
+            setTimeout(testAPI, 2000);
+            setTimeout(testFrontend, 3000);
+        };
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
